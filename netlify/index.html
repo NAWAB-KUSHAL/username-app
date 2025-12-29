@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Save Username</title>
+  <style>body { font-family: sans-serif; padding: 20px; }</style>
+</head>
+<body>
+  <input type="text" id="userInput" placeholder="Enter username">
+  <button onclick="sendData()">Save to MongoDB</button>
+  <p id="status"></p>
+
+  <script>
+    async function sendData() {
+      const name = document.getElementById('userInput').value;
+      document.getElementById('status').innerText = "Sending...";
+
+      await fetch('/.netlify/functions/save-user', {
+        method: 'POST',
+        body: JSON.stringify({ username: name })
+      });
+
+      document.getElementById('status').innerText = "Username saved!";
+      document.getElementById('userInput').value = "";
+    }
+  </script>
+</body>
+</html>
